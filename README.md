@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# INOTECH SmartPOS
+
+Multi-tenant SaaS Point of Sale System built with Next.js 16, TypeScript, Tailwind CSS, and Supabase.
+
+## Project Structure
+
+```
+inotech-smartpos/
+├── app/                      # Next.js App Router
+│   ├── (auth)/              # Auth routes (login, register)
+│   ├── (dashboard)/         # Protected dashboard routes
+│   ├── layout.tsx           # Root layout
+│   └── globals.css          # Global styles
+├── components/              # React components
+│   ├── ui/                  # Reusable UI components
+│   ├── layout/              # Layout components (sidebar, navbar)
+│   └── features/            # Feature-specific components
+├── lib/                     # Utility libraries
+│   ├── supabase/           # Supabase client configuration
+│   └── utils.ts            # Helper functions
+├── types/                   # TypeScript type definitions
+│   └── database.ts         # Database schema types
+├── hooks/                   # Custom React hooks
+├── public/                  # Static assets
+│   ├── icons/              # PWA icons
+│   ├── images/             # Images
+│   └── manifest.json       # PWA manifest
+└── proxy.ts                # Supabase auth/session proxy
+
+```
+
+## Tech Stack
+
+- **Frontend**: Next.js 16 (App Router), React, TypeScript
+- **Styling**: Tailwind CSS
+- **Backend**: Supabase (PostgreSQL, Auth, Storage)
+- **PWA**: next-pwa
+
+## Multi-Tenant Architecture
+
+This application uses a multi-tenant architecture where:
+- Each business is a separate tenant
+- All data tables include `tenant_id` for isolation
+- Row Level Security (RLS) enforces tenant boundaries
+- Users belong to a single tenant
 
 ## Getting Started
 
-First, run the development server:
-
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure environment variables:
+```bash
+cp .env.local.example .env.local
+# Edit .env.local with your Supabase credentials
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000)
+5. Product overview and design library: [http://localhost:3000/product-overview](http://localhost:3000/product-overview)
+6. Platform module web app: [http://localhost:3000/platform](http://localhost:3000/platform)
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Required environment variables in `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase anonymous key
+- `NEXT_PUBLIC_APP_URL`: Application URL (http://localhost:3000 for development)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design System
 
-## Deploy on Vercel
+The design system is locked and follows the approved UI screens:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Primary Color**: Blue (#3B82F6)
+- **Border Radius**: Cards (12px), Buttons (10px), Inputs (8px)
+- **Spacing**: 8px grid system
+- **Shadows**: Card (subtle), Modal (medium)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**DO NOT modify the design tokens in `tailwind.config.ts`**
+
+## Next Steps
+
+1. Set up Supabase project
+2. Design multi-tenant database schema
+3. Implement authentication flow
+4. Build UI components matching design screens
+# inoPos
